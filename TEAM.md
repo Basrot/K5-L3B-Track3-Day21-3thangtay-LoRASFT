@@ -4,8 +4,8 @@ Tên nhóm: [điền] · Lớp: [L3A / L3B] · Repo: [điền tên repo theo SUB
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | [điền] (trưởng nhóm) | [điền] | [điền] | [có / chưa] |
-| 2 | Nguyễn Gia Nam | 2A202603761 | Người 2: verifier, benchmark và kiểm thử | [có / chưa] |
+| 1 | [điền]  | [điền] | [điền] | [có / chưa] |
+| 2 | Nguyễn Gia Nam (trưởng nhóm) | 2A202603761 | verifier, benchmark và kiểm thử | [có / chưa] |
 | 3 | [điền] | [điền] | [điền] | [có / chưa] |
 
 Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
