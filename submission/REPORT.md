@@ -1,6 +1,6 @@
 # LAB 21 · Báo cáo (1 trang)
 
-Nhóm: 3thangtay (Người 1, Nguyễn Gia Nam, Trần Trọng Đức Tài) · Máy: Colab T4 · Adapter: live do nhóm train
+Nhóm: 3thangtay (Thiều Thế Ngọc, Nguyễn Gia Nam, Trần Trọng Đức Tài) · Máy: Colab T4 · Adapter: live do nhóm train
 Đường: tự do (dữ liệu và benchmark xếp lịch Day 19 của nhóm) · Model: Qwen/Qwen3-0.6B
 Repo: K5-L3B-Track3-Day21-3thangtay-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
 Link adapter / GGUF: https://drive.google.com/drive/folders/1Uke4jK767TMdsW7baJnwRLs7ZoAq5qLe?usp=drive_link · Công cụ AI đã dùng: Gemini (Antigravity), Codex
