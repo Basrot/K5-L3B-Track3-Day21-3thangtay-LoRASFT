@@ -36,6 +36,6 @@ Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (kh
 
 ## TranTrongDucTai-2A202603732
 
-- Checkpoint đã làm: [CP1 / CP2 / CP3 / CP4] (đang chuẩn bị môi trường Colab T4 và notebook)
-- Đã làm gì: Cập nhật `notebooks/Lab21_colab.ipynb` cho đường tự do bài toán xếp lịch Day 19 (CP1–CP4 và backup Drive); chuẩn bị chạy kiểm thử, audit, train LoRA, đánh giá và export GGUF.
+- Checkpoint đã làm: CP1, CP2, CP3, CP4
+- Đã làm gì: Cập nhật `notebooks/Lab21_colab.ipynb` cho đường tự do bài toán xếp lịch Day 19; chạy mask audit (`303` dòng, `25.2%` supervised), train LoRA trên Colab T4 (`1.4` phút, `10,092,544` tham số), chạy đánh giá so sánh `base` (`few`: `pass^3 = 0.12`) vs `adapted` (`zero`: `pass^3 = 0.22`) cùng regression `logix-sql` (`0.13 → 0.00`), export GGUF (`f16`, `Q4_K_M`) chạy lại slice 20 đề, upload weights lên Drive và hoàn thiện `submission/mask_audit.md`, `submission/REPORT.md`.
 - Đóng góp: chờ nhóm thống nhất sau khi tích hợp đầy đủ.

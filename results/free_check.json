@@ -1,0 +1,39 @@
+{
+ "track": "free",
+ "data": "data/timetable/train.jsonl",
+ "split": null,
+ "mask": "last",
+ "examples": 303,
+ "rows": 303,
+ "tokens": {
+  "n": 303,
+  "p50": 398,
+  "p95": 398,
+  "max": 449
+ },
+ "supervised_share": 0.2522,
+ "skipped": 0,
+ "bench": {
+  "spec": "benchmarks/timetable.py",
+  "items": 60,
+  "scorers": [
+   "python score()"
+  ],
+  "episode": false
+ },
+ "overlap": {
+  "items": 60,
+  "exact": 0,
+  "near": 60,
+  "same_group": 0,
+  "examples": [
+   "timetable-v1:2000:4",
+   "timetable-v1:2001:4",
+   "timetable-v1:2002:4",
+   "timetable-v1:2003:4",
+   "timetable-v1:2004:4"
+  ]
+ },
+ "row_shown": "algorithm:timetable-v1:1000:4",
+ "supervised_text": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"}]<|im_end|>"
+}

@@ -1,0 +1,607 @@
+{
+ "contract": "custom",
+ "bench": "benchmarks/timetable.py",
+ "mode": "zero",
+ "model": "custom-Q4_K_M.gguf",
+ "backend": "server",
+ "label": "live",
+ "k": 3,
+ "temperature": 0.7,
+ "n_tasks": 20,
+ "task_ids": [
+  "timetable-v1:2000:4",
+  "timetable-v1:2001:4",
+  "timetable-v1:2002:4",
+  "timetable-v1:2003:4",
+  "timetable-v1:2004:4",
+  "timetable-v1:2005:4",
+  "timetable-v1:2006:4",
+  "timetable-v1:2007:4",
+  "timetable-v1:2008:4",
+  "timetable-v1:2009:4",
+  "timetable-v1:2010:4",
+  "timetable-v1:2011:4",
+  "timetable-v1:2012:4",
+  "timetable-v1:2013:4",
+  "timetable-v1:2014:4",
+  "timetable-v1:2015:4",
+  "timetable-v1:2016:4",
+  "timetable-v1:2017:4",
+  "timetable-v1:2018:4",
+  "timetable-v1:2019:4"
+ ],
+ "pass1": 0.4667,
+ "pass_k": 0.25,
+ "mean_score": 0.4667,
+ "format": null,
+ "prompt_tokens_per_call": 297,
+ "tokens_per_solved": 851,
+ "wall_s": 454.6,
+ "per_task": {
+  "timetable-v1:2000:4": 2,
+  "timetable-v1:2001:4": 3,
+  "timetable-v1:2002:4": 0,
+  "timetable-v1:2003:4": 3,
+  "timetable-v1:2004:4": 1,
+  "timetable-v1:2005:4": 1,
+  "timetable-v1:2006:4": 2,
+  "timetable-v1:2007:4": 0,
+  "timetable-v1:2008:4": 0,
+  "timetable-v1:2009:4": 3,
+  "timetable-v1:2010:4": 0,
+  "timetable-v1:2011:4": 3,
+  "timetable-v1:2012:4": 2,
+  "timetable-v1:2013:4": 3,
+  "timetable-v1:2014:4": 0,
+  "timetable-v1:2015:4": 1,
+  "timetable-v1:2016:4": 1,
+  "timetable-v1:2017:4": 2,
+  "timetable-v1:2018:4": 0,
+  "timetable-v1:2019:4": 1
+ },
+ "n_shots": 0,
+ "trials": [
+  {
+   "task_id": "timetable-v1:2000:4",
+   "trial": 0,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2000:4",
+   "trial": 1,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2000:4",
+   "trial": 2,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2001:4",
+   "trial": 0,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2001:4",
+   "trial": 1,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2001:4",
+   "trial": 2,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2002:4",
+   "trial": 0,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2002:4",
+   "trial": 1,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2002:4",
+   "trial": 2,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2003:4",
+   "trial": 0,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2003:4",
+   "trial": 1,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2003:4",
+   "trial": 2,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2004:4",
+   "trial": 0,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2004:4",
+   "trial": 1,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2004:4",
+   "trial": 2,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2005:4",
+   "trial": 0,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2005:4",
+   "trial": 1,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2005:4",
+   "trial": 2,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2006:4",
+   "trial": 0,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2006:4",
+   "trial": 1,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2006:4",
+   "trial": 2,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2007:4",
+   "trial": 0,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2007:4",
+   "trial": 1,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2007:4",
+   "trial": 2,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2008:4",
+   "trial": 0,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2008:4",
+   "trial": 1,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2008:4",
+   "trial": 2,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2009:4",
+   "trial": 0,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2009:4",
+   "trial": 1,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2009:4",
+   "trial": 2,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2010:4",
+   "trial": 0,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2010:4",
+   "trial": 1,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2010:4",
+   "trial": 2,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2011:4",
+   "trial": 0,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2011:4",
+   "trial": 1,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2011:4",
+   "trial": 2,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2012:4",
+   "trial": 0,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2012:4",
+   "trial": 1,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2012:4",
+   "trial": 2,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2013:4",
+   "trial": 0,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2013:4",
+   "trial": 1,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2013:4",
+   "trial": 2,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2014:4",
+   "trial": 0,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2014:4",
+   "trial": 1,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2014:4",
+   "trial": 2,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2015:4",
+   "trial": 0,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2015:4",
+   "trial": 1,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2015:4",
+   "trial": 2,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2016:4",
+   "trial": 0,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2016:4",
+   "trial": 1,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2016:4",
+   "trial": 2,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2017:4",
+   "trial": 0,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2017:4",
+   "trial": 1,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2017:4",
+   "trial": 2,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2018:4",
+   "trial": 0,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2018:4",
+   "trial": 1,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"18:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2018:4",
+   "trial": 2,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2019:4",
+   "trial": 0,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2019:4",
+   "trial": 1,
+   "score": 1.0,
+   "ok": true,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"10:00\"},{\"class_id\":\"L02\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"13:00\"},{\"class_id\":\"L04\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"}]"
+  },
+  {
+   "task_id": "timetable-v1:2019:4",
+   "trial": 2,
+   "score": 0.0,
+   "ok": false,
+   "prompt_tokens": 297,
+   "completion_tokens": 100,
+   "answer": "[{\"class_id\":\"L01\",\"room_id\":\"P101\",\"slot_id\":\"13:00\"},{\"class_id\":\"L02\",\"room_id\":\"P102\",\"slot_id\":\"10:00\"},{\"class_id\":\"L03\",\"room_id\":\"P102\",\"slot_id\":\"08:00\"},{\"class_id\":\"L04\",\"room_id\":\"P101\",\"slot_id\":\"08:00\"}]"
+  }
+ ],
+ "name": "custom-Q4_K_M.gguf",
+ "size_mb": 396.7
+}
