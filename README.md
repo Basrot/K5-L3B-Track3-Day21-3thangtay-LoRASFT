@@ -1,5 +1,7 @@
 # LAB 21 · LoRA SFT trên model 0.6B vs base cùng cỡ
 
+**Bài nhóm xếp lịch Day 19:** [Kế hoạch và phân công 3 người](docs/superpowers/plans/2026-12-07-lab21-timetable.md) · [Bàn giao verifier và benchmark của Người 2](docs/person2-timetable-handoff.md).
+
 **Câu hỏi của buổi lab: model nhỏ đã fine-tune có thắng được chính nó khi dùng prompt tốt nhất không, trên cùng bộ task dev?**
 
 Model `Qwen/Qwen3-0.6B` (Apache-2.0) · dữ liệu: trajectory LogiX-VN từ N19 (LogiX-VN là công ty hư cấu, mọi dữ liệu là synthetic)

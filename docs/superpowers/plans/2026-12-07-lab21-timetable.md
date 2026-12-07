@@ -105,11 +105,14 @@ score(item: dict, reply) -> bool  # verify(item['task'], reply.text).passed
 
 **Owner:** Người 2. **Create:** `timetable/verifier.py`, `benchmarks/timetable.py`, `tests/test_timetable_bench.py`. **Modify:** `submission/DATA_CARD.md`. **Consumes:** hợp đồng dataset và Task; **Produces:** `load()` và `score()` dùng cho cả HF/GGUF.
 
-- [ ] Viết test trước cho hai lịch khác nhau cùng hợp lệ đều PASS, lịch đổi thứ tự lớp vẫn PASS. Đưa các ca red-team Day 19 sang kiểm thử package mới.
-- [ ] Thêm ca thiếu/lặp lớp, phòng thiếu chỗ, trùng phòng, trùng giảng viên, ID lạ, output rỗng, JSON lỗi/key trùng/thừa văn bản/fence và output bị cắt. Tất cả phải FAIL đúng contract; thêm ca Reply.text được truyền vào verifier và lỗi hạ tầng không bị nuốt.
-- [ ] Đưa verifier vào package, chỉ sửa import cần thiết và ghi thay đổi; không nới checker để làm điểm cao hơn. Cài benchmark theo giao diện load/score phía trên. Load trả ID duy nhất, cùng thứ tự ở mọi lần chạy.
-- [ ] Chạy `python -m pytest -q tests/test_timetable_bench.py`, rồi đọc 10 output bằng mắt cùng Người 1. Commit khi đạt nghiệm thu.
-- [ ] Điền nguồn/quyền dùng, scorer, ngưỡng PASS, dữ liệu thuật toán/model, giới hạn verifier và thiên lệch generator trong DATA_CARD. Không tự gán license cho phần code/dữ liệu chưa kiểm tra quyền.
+Trạng thái phần Người 2: đã triển khai verifier 1.1.0 và benchmark, có kiểm thử và review độc lập; hướng dẫn ở [bàn giao Người 2](../../person2-timetable-handoff.md). Dataset thật và bước rà soát chung còn chờ Người 1.
+
+- [x] Viết test trước cho hai lịch khác nhau cùng hợp lệ đều PASS, lịch đổi thứ tự lớp vẫn PASS. Đưa các ca red-team Day 19 sang kiểm thử package mới.
+- [x] Thêm ca thiếu/lặp lớp, phòng thiếu chỗ, trùng phòng, trùng giảng viên, ID lạ, output rỗng, JSON lỗi/key trùng/thừa văn bản/fence và output bị cắt. Tất cả phải FAIL đúng contract; thêm ca Reply.text được truyền vào verifier và lỗi hạ tầng không bị nuốt.
+- [x] Đưa verifier vào package độc lập, ghi nguồn và thay đổi; giữ bốn luật trên đề hợp lệ, bổ sung kiểm dữ liệu đề hỏng trước khi chấm. Cài benchmark theo giao diện load/score phía trên. Load trả ID duy nhất, cùng thứ tự ở mọi lần chạy.
+- [x] Chạy test riêng phần Người 2 và toàn bộ suite; kết quả cuối 102 passed, 2 skipped do thiếu transformers cho tokenizer thật.
+- [ ] Đọc 10 output bằng mắt cùng Người 1 sau khi có dataset mở rộng.
+- [x] Điền nguồn/quyền dùng, scorer, ngưỡng PASS, dữ liệu thuật toán/model, giới hạn verifier và thiên lệch generator trong DATA_CARD; ghi rõ số liệu còn chờ đo, không tự gán license.
 
 **Nghiệm thu:** cả test đối kháng và lịch hợp lệ thay thế đều chấm đúng; benchmark không yêu cầu khớp một lời giải duy nhất.
 
