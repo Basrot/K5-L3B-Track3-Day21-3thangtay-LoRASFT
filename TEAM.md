@@ -1,12 +1,12 @@
 # LAB 21 · Nhóm
 
-Tên nhóm: [điền] · Lớp: [L3A / L3B] · Repo: [điền tên repo theo SUBMISSION.md]
+Tên nhóm: 3thangtay · Lớp: L3B · Repo: K5-L3B-Track3-Day21-3thangtay-LoRASFT
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
 | 1 | [điền]  | [điền] | [điền] | [có / chưa] |
 | 2 | Nguyễn Gia Nam (trưởng nhóm) | 2A202603761 | verifier, benchmark và kiểm thử | [có / chưa] |
-| 3 | [điền] | [điền] | [điền] | [có / chưa] |
+| 3 | Trần Trọng Đức Tài | 2A202603732 | tích hợp, train, đánh giá và export | chưa |
 
 Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
 
@@ -31,8 +31,8 @@ Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (kh
 - Đã làm gì: [viết 2–3 câu]
 - Đóng góp: [số]%
 
-## HoVaTen-MSSV
+## TranTrongDucTai-2A202603732
 
-- Checkpoint đã làm: [điền]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
+- Checkpoint đã làm: [CP1 / CP2 / CP3 / CP4] (đang chuẩn bị môi trường Colab T4 và notebook)
+- Đã làm gì: Cập nhật `notebooks/Lab21_colab.ipynb` cho đường tự do bài toán xếp lịch Day 19 (CP1–CP4 và backup Drive); chuẩn bị chạy kiểm thử, audit, train LoRA, đánh giá và export GGUF.
+- Đóng góp: chờ nhóm thống nhất sau khi tích hợp đầy đủ.
