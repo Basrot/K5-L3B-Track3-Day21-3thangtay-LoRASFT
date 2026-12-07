@@ -1,0 +1,2 @@
+*.jsonl text eol=lf
+pilot/raw.jsonl -text whitespace=cr-at-eol
