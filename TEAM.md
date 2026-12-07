@@ -4,7 +4,7 @@ Tên nhóm: 3thangtay · Lớp: L3B · Repo: K5-L3B-Track3-Day21-3thangtay-LoRAS
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | [điền]  | [điền] | dữ liệu timetable và kiểm tra rò rỉ | [có / chưa] |
+| 1 | Thiều Thế Ngọc | 2A202603788 | chuẩn bị dữ liệu xếp lịch và kiểm tra rò rỉ | [có / chưa] |
 | 2 | Nguyễn Gia Nam (trưởng nhóm) | 2A202603761 | verifier, benchmark và kiểm thử | [có / chưa] |
 | 3 | Trần Trọng Đức Tài | 2A202603732 | tích hợp, train, đánh giá và export | chưa |
 
@@ -25,11 +25,14 @@ Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (kh
 - Tỷ lệ đóng góp: chờ nhóm thống nhất sau khi tích hợp đầy đủ.
 - Công cụ AI đã dùng: Codex hỗ trợ triển khai code, kiểm thử, review và soạn tài liệu.
 
-## Người 1 (chờ họ tên và MSSV)
+## ThieuTheNgoc-2A202603788
 
-- Đã làm: đưa generator Day 19 vào Day 21, xây pipeline tạo và lọc dữ liệu, kiểm tra rò rỉ train/dev và chuẩn bị hai mẫu bàn giao. Đã sinh lại bộ dữ liệu bằng verifier Day 21 v1.1.0 và kiểm benchmark trên `main`.
-- Bằng chứng: [bàn giao dữ liệu](data/timetable/HANDOFF.md), [manifest](data/timetable/manifest.json) và [thống kê](data/timetable/stats.json).
-- Đóng góp: chờ nhóm thống nhất.
+- Phụ trách chuẩn bị dữ liệu xếp lịch cho Lab 21. Em đưa bộ sinh đề Day 19 vào Day 21, xây pipeline sinh và lọc dữ liệu có thể tái lập, ghi seed, nguồn và hash vào manifest, rồi chuẩn bị hai mẫu để nhóm thử tích hợp.
+- Em bàn giao 303 mẫu train gồm 300 lịch tham chiếu do thuật toán sinh và 3 đáp án từ pilot Gemma 3 4B sau khi chấm lại và loại trùng. Bộ dev có 60 đề, tập hiệu chỉnh có 10 đề riêng. Cả 303 lịch train và hai mẫu bàn giao đều đạt với verifier Day 21 v1.1.0. Benchmark tải đủ 60 đề dev và 74 bài kiểm thử dữ liệu và benchmark đều qua.
+- Kiểm tra rò rỉ cho thấy train và dev có 0 prompt trùng chính xác, 0 group chung và 0 fingerprint chung. Trên prompt đầy đủ, 60/60 đề dev bị gắn cờ gần trùng. Sau khi bỏ phần luật chung và chuẩn hóa JSON đề, còn 11/60 đề dev bị gắn cờ. Em đã ghi các cặp tương ứng và những lớp khác nhau để nhóm kiểm chéo trước khi chốt dữ liệu.
+- Bằng chứng bàn giao trên `main` ở các commit `f5cca11` và `6f62d8f`. [Tài liệu bàn giao](data/timetable/HANDOFF.md) · [Manifest](data/timetable/manifest.json) · [Thống kê](data/timetable/stats.json)
+- Phần còn phối hợp gồm kiểm chéo các cặp gần trùng với Người 2, xác nhận audit với Người 3, rồi đối chiếu số dòng thực dùng khi train và danh sách đề đánh giá giữa HF và GGUF khi nhóm có kết quả chạy.
+- Tỷ lệ đóng góp chờ nhóm thống nhất. Codex hỗ trợ triển khai, kiểm thử và soạn báo cáo cá nhân.
 
 ## TranTrongDucTai-2A202603732
 
