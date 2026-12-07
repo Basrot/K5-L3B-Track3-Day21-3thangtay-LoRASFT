@@ -426,7 +426,7 @@
   "files_sha256": {
     "calibration.jsonl": "d4eb9f5fc398b021f15f99d473112490c659523021692924b18b298f2be82e55",
     "dev.jsonl": "fd6298177ebc0ba5cd31fd90c5f4d319dd8ccfa9ed66fb7b911201df26a6ef47",
-    "train.jsonl": "0d89ac0adadb4b51c17e828bb7bc338d530024d6d0e78dd77eda833cd9ea4d60"
+    "train.jsonl": "933dc490b875cf0a47da0b9eeadfa03e599d4a425a09f2b460af3a025367ea2c"
   },
   "generator_version": "0.1.0",
   "input_files_sha256": {
@@ -2561,6 +2561,6 @@
       "source": "pilot_model"
     }
   ],
-  "verifier_source": "src.verifier.verify from Day 19 commit 0c58075535902e9e0394c823f26c6d74db6ab604; rerun through timetable.verifier.verify before freeze",
-  "verifier_version": "1.0.0"
+  "verifier_source": "timetable.verifier.verify",
+  "verifier_version": "1.1.0"
 }

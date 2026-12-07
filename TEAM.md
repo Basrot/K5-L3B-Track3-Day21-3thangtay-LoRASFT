@@ -4,7 +4,7 @@ Tên nhóm: 3thangtay · Lớp: L3B · Repo: K5-L3B-Track3-Day21-3thangtay-LoRAS
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | [điền]  | [điền] | [điền] | [có / chưa] |
+| 1 | [điền]  | [điền] | dữ liệu timetable và kiểm tra rò rỉ | [có / chưa] |
 | 2 | Nguyễn Gia Nam (trưởng nhóm) | 2A202603761 | verifier, benchmark và kiểm thử | [có / chưa] |
 | 3 | Trần Trọng Đức Tài | 2A202603732 | tích hợp, train, đánh giá và export | chưa |
 
@@ -25,11 +25,11 @@ Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (kh
 - Tỷ lệ đóng góp: chờ nhóm thống nhất sau khi tích hợp đầy đủ.
 - Công cụ AI đã dùng: Codex hỗ trợ triển khai code, kiểm thử, review và soạn tài liệu.
 
-## NguyenVanA-2201234
+## Người 1 (chờ họ tên và MSSV)
 
-- Checkpoint đã làm: [CP1 / CP2 / CP3 / CP4]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
+- Đã làm: đưa generator Day 19 vào Day 21, xây pipeline tạo và lọc dữ liệu, kiểm tra rò rỉ train/dev và chuẩn bị hai mẫu bàn giao. Đã sinh lại bộ dữ liệu bằng verifier Day 21 v1.1.0 và kiểm benchmark trên `main`.
+- Bằng chứng: [bàn giao dữ liệu](data/timetable/HANDOFF.md), [manifest](data/timetable/manifest.json) và [thống kê](data/timetable/stats.json).
+- Đóng góp: chờ nhóm thống nhất.
 
 ## TranTrongDucTai-2A202603732
 

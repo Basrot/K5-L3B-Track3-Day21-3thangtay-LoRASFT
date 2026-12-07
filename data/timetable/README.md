@@ -3,7 +3,7 @@
 ## Source and method
 
 - Generator source: `K5-L3B-Track3-DAY19-3thangtay-SyntheticDatasetLab` at commit `0c58075535902e9e0394c823f26c6d74db6ab604`, copied into this repo as `timetable/contracts.py` and `timetable/tasks.py`.
-- Verifier implementation used: `src.verifier.verify from Day 19 commit 0c58075535902e9e0394c823f26c6d74db6ab604; rerun through timetable.verifier.verify before freeze` (version `1.0.0`).
+- Verifier implementation used: `timetable.verifier.verify` (version `1.1.0`).
 - New SFT answers come from `make_task_with_reference` and are labelled `algorithm_reference`; they are not model outputs.
 - Prompt and verifier contract: one JSON schedule per task; every train reference must pass all four scheduling constraints.
 - Seed starts: train 1000, dev 2000, calibration 3000. Actual seeds and content hashes are in `manifest.json`.
