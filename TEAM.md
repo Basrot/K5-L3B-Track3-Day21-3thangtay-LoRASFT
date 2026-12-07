@@ -8,11 +8,7 @@ Tên nhóm: 3thangtay · Lớp: L3B · Repo: K5-L3B-Track3-Day21-3thangtay-LoRAS
 | 2 | Nguyễn Gia Nam (trưởng nhóm) | 2A202603761 | verifier, benchmark và kiểm thử | [có / chưa] |
 | 3 | Trần Trọng Đức Tài | 2A202603732 | tích hợp, train, đánh giá và export | chưa |
 
-Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
-
 # Cá nhân
-
-Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (không dấu).
 
 ## NguyenGiaNam-2A202603761
 
@@ -29,9 +25,9 @@ Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (kh
 
 - Phụ trách chuẩn bị dữ liệu xếp lịch cho Lab 21. Em đưa bộ sinh đề Day 19 vào Day 21, xây pipeline sinh và lọc dữ liệu có thể tái lập, ghi seed, nguồn và hash vào manifest, rồi chuẩn bị hai mẫu để nhóm thử tích hợp.
 - Em bàn giao 303 mẫu train gồm 300 lịch tham chiếu do thuật toán sinh và 3 đáp án từ pilot Gemma 3 4B sau khi chấm lại và loại trùng. Bộ dev có 60 đề, tập hiệu chỉnh có 10 đề riêng. Cả 303 lịch train và hai mẫu bàn giao đều đạt với verifier Day 21 v1.1.0. Benchmark tải đủ 60 đề dev và 74 bài kiểm thử dữ liệu và benchmark đều qua.
-- Kiểm tra rò rỉ cho thấy train và dev có 0 prompt trùng chính xác, 0 group chung và 0 fingerprint chung. Trên prompt đầy đủ, 60/60 đề dev bị gắn cờ gần trùng. Sau khi bỏ phần luật chung và chuẩn hóa JSON đề, còn 11/60 đề dev bị gắn cờ. Em đã ghi các cặp tương ứng và những lớp khác nhau để nhóm kiểm chéo trước khi chốt dữ liệu.
+- Kiểm tra rò rỉ cho thấy train và dev có 0 prompt trùng chính xác, 0 group chung và 0 fingerprint chung. Trên prompt đầy đủ, 60/60 đề dev bị gắn cờ gần trùng. Sau khi bỏ phần luật chung và chuẩn hóa JSON đề, còn 11/60 đề dev bị gắn cờ. Các cặp tương ứng và những lớp khác nhau đã được ghi trong tài liệu bàn giao và được Người 2 đối chiếu trong đợt nghiệm thu tích hợp.
 - Bằng chứng bàn giao trên `main` ở các commit `f5cca11` và `6f62d8f`. [Tài liệu bàn giao](data/timetable/HANDOFF.md) · [Manifest](data/timetable/manifest.json) · [Thống kê](data/timetable/stats.json)
-- Phần còn phối hợp gồm kiểm chéo các cặp gần trùng với Người 2, xác nhận audit với Người 3, rồi đối chiếu số dòng thực dùng khi train và danh sách đề đánh giá giữa HF và GGUF khi nhóm có kết quả chạy.
+- Nghiệm thu tích hợp: Người 2 đã kiểm chéo các cặp gần trùng, thống kê audit Người 3 bàn giao, hash/manifest dữ liệu, số row trong log train và danh sách đề/k giữa các run HF/GGUF. Kết quả và giới hạn được đồng bộ trong DATA_CARD, REPORT và [biên bản nghiệm thu](docs/person2-timetable-handoff.md#nghiệm-thu-dữ-liệu-và-kết-quả-tích-hợp).
 - Tỷ lệ đóng góp chờ nhóm thống nhất. Codex hỗ trợ triển khai, kiểm thử và soạn báo cáo cá nhân.
 
 ## TranTrongDucTai-2A202603732
