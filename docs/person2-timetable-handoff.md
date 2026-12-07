@@ -74,7 +74,7 @@ Kiểm thử dùng lịch và backend scripted, không gọi model thật, khôn
 
 ## Nghiệm thu dữ liệu và kết quả tích hợp
 
-Đối chiếu bản nhóm bàn giao tại commit `e78441a`. Chọn 7 mẫu thuật toán ở các vị trí 1, 50, 100, 150, 200, 250, 300 của train và cả 3 mẫu pilot, không chọn theo kết quả model dev. Đã đọc các trường lớp, giảng viên, sĩ số, phòng và giờ; kiểm lại độc lập đủ lớp/ID, sức chứa, cặp phòng–giờ và giảng viên–giờ, đồng thời chạy verifier 1.1.0.
+Đối chiếu dữ liệu/kết quả nhóm bàn giao tại commit `e78441a` và output notebook bổ sung ở `077ba34`. Chọn 7 mẫu thuật toán ở các vị trí 1, 50, 100, 150, 200, 250, 300 của train và cả 3 mẫu pilot, không chọn theo kết quả model dev. Đã đọc các trường lớp, giảng viên, sĩ số, phòng và giờ; kiểm lại độc lập đủ lớp/ID, sức chứa, cặp phòng–giờ và giảng viên–giờ, đồng thời chạy verifier 1.1.0.
 
 | Task ID | Nguồn | Số chỗ dư ít nhất trong một phòng được gán | Kết quả bốn luật |
 |---|---|---:|---|
@@ -100,6 +100,6 @@ Audit xếp lịch chính là `results/free_check.json` và `submission/mask_aud
 ## Trạng thái sau nghiệm thu
 
 - Phần kiểm dữ liệu/scorer và đồng bộ DATA_CARD/REPORT của Người 2 đã hoàn thành. Bộ test tích hợp toàn repo đạt 112 passed, 2 skipped trên Python 3.11; hai ca tokenizer thật vẫn skip do thiếu transformers, không coi là đã pass. `verify.py` kiểm hồ sơ nộp riêng với kiểm thử code.
-- Số row/token/overlap lấy từ audit/stats và chỉ số đánh giá tính lại từ trials. Thời gian và số tham số train trong REPORT là thông tin Người 3 bàn giao; repo chưa chứa train_meta.json để kiểm độc lập.
+- Số row/token/overlap lấy từ audit/stats và chỉ số đánh giá tính lại từ trials. Output train trong notebook đã lưu xác nhận 303 row, 10.092.544 tham số trainable và 1,4 phút; các số này khớp REPORT, không phải kết quả train mới trong đợt nghiệm thu.
 - Tên/MSSV và đóng góp Nam đã có trong TEAM; tỷ lệ đóng góp chờ nhóm thống nhất. Mỗi người tự xác nhận trạng thái nộp LMS; quyền truy cập link weights cho người chấm chưa được xác minh trong đợt nghiệm thu này.
 - Công cụ AI đã được khai trong TEAM và REPORT. Các thành viên vẫn cần tự đọc và giải thích phần nhận xét, cách chấm và giới hạn phép đo theo RULES.md.

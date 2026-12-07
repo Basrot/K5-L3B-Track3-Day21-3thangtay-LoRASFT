@@ -12,7 +12,7 @@ Audit xếp lịch ở `results/free_check.json` và `submission/mask_audit.md`:
 Config: r=16, α=32, target=all-linear, lr=2e-4, epochs=1, max_length=2048 · rows: 303 (10,092,544 trainable params) · thời gian: 1.4 phút.
 Training loss chỉ phản ánh mức độ khớp token JSON trên tập train, không đảm bảo đáp án thỏa mãn đồng thời 4 luật xếp lịch trên đề mới; vì vậy nhóm không chọn hoặc đánh giá adapter theo loss mà đo trực tiếp qua `pass^k` ở bước 3.
 
-Nguồn: 300 lịch thuật toán + 3 output pilot đã chấm lại/khử trùng. Audit p50/p95/max = 398/398/449 token, skipped=0. Người 2 đã rà soát 10 mẫu PASS và kiểm lại cả 303 lịch, prompt–task, manifest/hash. Các thông số thời gian/số tham số train ở trên do Người 3 bàn giao; repo chưa kèm `train_meta.json` để kiểm độc lập.
+Nguồn: 300 lịch thuật toán + 3 output pilot đã chấm lại/khử trùng. Audit p50/p95/max = 398/398/449 token, skipped=0. Người 2 đã rà soát 10 mẫu PASS và kiểm lại cả 303 lịch, prompt–task, manifest/hash; số row, thời gian và số tham số train khớp output đã lưu trong `notebooks/Lab21_colab.ipynb`.
 
 ## 3 · Base vs adapted trên cùng dev task / benchmark item IDs (k = 3, 60 đề)
 
