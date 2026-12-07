@@ -19,14 +19,15 @@ Hai file `__init__.py` tối thiểu được thêm để import package ổn đ
 Mỗi dòng `data/timetable/dev.jsonl` là một object:
 
 ```json
-{"id":"timetable-v1:2000:4","group":"timetable-v1:2000:4","task":{"task_id":"timetable-v1:2000:4","seed":2000,"classes":[{"id":"L01","teacher_id":"GV01","size":35}],"rooms":[{"id":"P101","capacity":40}],"slots":["08:00"]},"prompt":"Nội dung render_prompt(task), gồm luật và dữ liệu đề đầy đủ"}
+{"id":"timetable-v1:2000:1","group":"timetable-v1:2000:1","task":{"task_id":"timetable-v1:2000:1","seed":2000,"classes":[{"id":"L01","teacher_id":"GV01","size":35}],"rooms":[{"id":"P101","capacity":40}],"slots":["08:00"]},"prompt":"Nội dung render_prompt(task), gồm luật và dữ liệu đề đầy đủ"}
 ```
 
 Đây chỉ là minh họa cấu trúc với một lớp; không phải đề dev đã sinh hoặc prompt thật để đánh giá. Trong dữ liệu chính, giữ cấu hình 4 lớp của kế hoạch và dùng `render_prompt(task)` từ module Người 1.
 
 - `id` và `group` phải là chuỗi không rỗng và bằng `task.task_id`; mỗi ID xuất hiện một lần. Thứ tự file được giữ nguyên để chốt dev slice.
+- `task.seed` bắt buộc là số nguyên, không phải bool hoặc chuỗi, để giữ hợp đồng tái lập đề của Day 19.
 - `task.classes`, `task.rooms`, `task.slots` là list không rỗng; ID lớp/phòng/slot không trùng; teacher_id không rỗng; size/capacity là số nguyên dương, không phải bool.
-- `prompt` là chuỗi không rỗng mô tả đúng task; không có các field `messages`, `reference`, `completion`, `output`, `tools` ở item dev. Metadata như source/seed vẫn được giữ.
+- `prompt` là chuỗi không rỗng mô tả đúng task; không có các field `messages`, `reference`, `completion`, `output`, `tools`, `system` ở item dev. `system` có thể bị Lab 21 đưa vào prompt nên cũng bị chặn. Metadata như source/seed vẫn được giữ.
 - Loader báo lỗi kèm đường dẫn và số dòng cho bản ghi hỏng. File thiếu hoặc rỗng không có fallback sang fixture. Loader không sinh dữ liệu, không chứng minh solvability hoặc held-out.
 - Mọi lịch tham chiếu train cần kiểm bằng `from timetable.verifier import verify`, đọc `.passed`, `.reason_code`, `.verifier_version`. Mẫu cũ cần chấm lại với phiên bản 1.1.0 và lưu đúng phiên bản; không sửa verdict lịch sử trong pilot gốc.
 - Tách train/dev và kiểm trùng nội dung thuộc Người 1; dùng seed khác nhau chưa đủ. Cả nhóm rà soát 10 mẫu PASS khi dataset thật được bàn giao.
@@ -47,7 +48,7 @@ python steps/4_export.py --adapter adapters/timetable-lora --bench benchmarks/ti
 
 `--bench` trỏ tới file Python để Lab 21 gọi scorer của nhóm. Không dùng trực tiếp `--bench data/timetable/dev.jsonl --scorer json`: cách đó so đáp án cố định, không gọi verifier. Không cần `episode()` vì nhiệm vụ chỉ có một lượt trả lời.
 
-Scorer nhận `Reply.text` và không sửa output. Lỗi trả lời nhận FAIL; lỗi file/task/import phải được xử lý trước khi chạy, không gộp vào pass rate model. Nếu muốn thống kê loại lỗi, gọi lại verifier trên từng output và lưu bảng phân tích riêng vì trials chuẩn không chứa reason_code.
+Scorer nhận `Reply.text` và không sửa output. Lỗi trả lời nhận FAIL; lỗi file/task/import phải được xử lý trước khi chạy, không gộp vào pass rate model. Nếu muốn thống kê loại lỗi, lưu đầy đủ `Reply.text` trong lúc đánh giá rồi chấm lại bằng verifier, hoặc ghi reason_code ngay khi chấm. Trials chuẩn chỉ giữ tối đa 400 ký tự trong `answer`, không đủ để chấm lại chính xác output dài; dùng preview bị cắt có thể biến lỗi xung đột thành lỗi JSON giả.
 
 ## Các ca red-team và điều kiện nghiệm thu
 
@@ -63,6 +64,13 @@ Scorer nhận `Reply.text` và không sửa output. Lỗi trả lời nhận FAI
 | Hai lượt PASS, một lượt FAIL trên cùng đề, k=3 | pass^3 = 0; mọi token kể cả lượt FAIL được tính |
 
 Kiểm thử dùng lịch và backend scripted, không gọi model thật, không tạo số liệu trong `results/`. Bộ test CLI chạy Python với `-S` để kiểm module không phụ thuộc thư viện bên thứ ba. Bộ fixture nguồn có attribution tại DATA_CARD và đầu module verifier.
+
+## Kết quả kiểm tra trước bàn giao
+
+- `python -m pytest -q tests`: **102 passed, 2 skipped** trên Python 3.11. Hai ca skip là các kiểm tra tokenizer thật cần transformers; đã có cùng tình trạng ở mốc trước thay đổi.
+- Đối chiếu cả 30 output pilot Day 19: verifier 1.1.0 và 1.0.0 cho cùng PASS/FAIL và reason_code, trong đó 7 output PASS. Đây là kiểm tra tương thích trên dữ liệu cũ, không phải lần chạy model mới.
+- Kiểm thêm 600 lịch tham chiếu từ generator Day 19, seed 0–99 và số lớp 1–6: tất cả PASS qua verifier mới. Đây là kiểm tra thuật toán, không phải pass rate model.
+- Hash SHA-256 của file 9 fixture đã sao chép khớp file nguồn Day 19.
 
 ## Trạng thái bàn giao và phần còn chờ
 

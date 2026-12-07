@@ -14,7 +14,7 @@
 - **Đo gì:** model trả đúng định dạng và tạo lịch thỏa đủ lớp, ID hợp lệ, sức chứa phòng, không trùng phòng/giờ và không trùng giảng viên/giờ. Mọi lịch hợp lệ đều được chấp nhận, không cần khớp một lịch tham chiếu hoặc thứ tự lớp cố định.
 - **Nguồn và số item:** `data/timetable/dev.jsonl` do Người 1 bàn giao; chưa có trong nhánh triển khai Người 2. Mục tiêu kế hoạch là 60 đề; số thực tế và dev slice được đo phải lấy từ manifest và kết quả chạy. Fixture trong `tests/fixtures/` chỉ là dữ liệu kiểm thử, không phải benchmark model.
 - **Scorer và ngưỡng:** `benchmarks/timetable.py:score(item, reply)` trả `verify(item['task'], reply.text).passed`. Lab 21 chuyển bool thành 0/1, PASS khi score ≥ 1 theo ngưỡng mặc định. `k=3` trong phép đo chính; pass^3 đòi cả ba lượt đều đạt. Cùng scorer dùng trước và sau export GGUF.
-- **Held-out:** contract bắt buộc `id = group = task.task_id`, mỗi ID duy nhất, không có assistant target/reference trong item đầu vào. Loader kiểm hình dạng và ID trong một file, không chứng minh train/dev độc lập. Người 1 và Người 3 phải đo overlap exact/near/group và fingerprint liên split; hiện chưa có số đo. Prompt luật dùng chung có thể gây cảnh báo near; giữ cảnh báo và giải thích bằng kiểm nội dung đề, không xóa thống kê mặc định.
+- **Held-out:** contract bắt buộc `id = group = task.task_id`, mỗi ID duy nhất, seed là số nguyên, không có assistant target/reference hoặc field `system` trong item đầu vào. `system` bị chặn vì Lab 21 có thể đưa nội dung đó vào prompt. Loader kiểm hình dạng và ID trong một file, không chứng minh train/dev độc lập. Người 1 và Người 3 phải đo overlap exact/near/group và fingerprint liên split; hiện chưa có số đo. Prompt luật dùng chung có thể gây cảnh báo near; giữ cảnh báo và giải thích bằng kiểm nội dung đề, không xóa thống kê mặc định.
 - **Phạm vi:** phiên bản đề gốc dùng 4 lớp, 2 phòng, 3 giờ cố định. Generator có thiên lệch lớp cần phòng lớn và giảng viên dùng chung; kết quả trên phân bố này không chứng minh khả năng xếp lịch thực tế hoặc tổng quát sang nhiều phòng, tuần học, thời lượng và sở thích.
 
 ## Scorer có thể sai hoặc bỏ sót gì
@@ -23,7 +23,7 @@
 - Scorer không tự sửa JSON, không khớp với đáp án duy nhất, không chấm tính tối ưu, mức hài lòng hay ràng buộc ngoài bốn luật. `reply.text` là text backend Lab 21 đưa vào scorer, không phải toàn bộ token thô trước bước xử lý của backend.
 - Đề bị hỏng cấu trúc gây `ValueError` trước khi chấm output; file thiếu/lỗi hoặc ID trùng dừng tải benchmark. Đây là lỗi hạ tầng, không được tính là model FAIL. Kiểm cấu trúc không chứng minh đề có lời giải; Người 1 phải kiểm tính khả thi khi sinh đề.
 - Loader kiểm prompt không rỗng nhưng không chứng minh nội dung prompt mô tả đúng `task`. Người 1 phải dùng `render_prompt(task)` và kiểm tương ứng khi xuất dữ liệu. Một prompt sai đề có thể làm phép đo sai dù scorer hoạt động đúng.
-- Khi một lịch vi phạm nhiều luật, verifier báo lỗi đầu tiên theo thứ tự kiểm; đếm reason_code không đại diện cho toàn bộ lỗi trong lịch. Reason_code được cung cấp bởi verifier; evaluator chuẩn lưu điểm/PASS, không tự lưu phân bố reason_code.
+- Khi một lịch vi phạm nhiều luật, verifier báo lỗi đầu tiên theo thứ tự kiểm; đếm reason_code không đại diện cho toàn bộ lỗi trong lịch. Reason_code được cung cấp bởi verifier; evaluator chuẩn lưu điểm/PASS, không tự lưu phân bố reason_code. Preview `answer` trong trials bị cắt ở 400 ký tự; muốn chấm lại chính xác cần lưu đầy đủ Reply.text khi chạy, không dùng preview bị cắt.
 
 ## Regression
 

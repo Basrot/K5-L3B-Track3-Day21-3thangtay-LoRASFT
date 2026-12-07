@@ -190,7 +190,7 @@ def test_missing_or_empty_dataset_does_not_fall_back_to_fixtures(benchmark, tmp_
 
 @pytest.mark.parametrize("fault", [
     "duplicate_id", "wrong_group", "wrong_task_id", "missing_task", "empty_prompt",
-    "assistant_messages", "reference", "completion", "tools", "bad_task",
+    "assistant_messages", "reference", "completion", "tools", "bad_task", "system",
 ])
 def test_load_rejects_invalid_or_leaking_items(benchmark, tmp_path, item, fault):
     rows = [item]
@@ -206,7 +206,7 @@ def test_load_rejects_invalid_or_leaking_items(benchmark, tmp_path, item, fault)
         item["prompt"] = " "
     elif fault == "assistant_messages":
         item["messages"] = [{"role": "assistant", "content": "answer leaked"}]
-    elif fault in ("reference", "completion", "tools"):
+    elif fault in ("reference", "completion", "tools", "system"):
         item[fault] = "not allowed in benchmark input"
     elif fault == "bad_task":
         item["task"]["rooms"] = []
@@ -220,6 +220,17 @@ def test_load_reports_invalid_json_with_line_number(benchmark, tmp_path, raw):
     path = tmp_path / "dev.jsonl"
     path.write_text("\n" + raw, encoding="utf-8")
     with pytest.raises(ValueError, match=r"dev\.jsonl:2"):
+        benchmark.load(path)
+
+
+@pytest.mark.parametrize("seed", [None, "2000", True])
+def test_load_requires_integer_seed_for_reproducible_tasks(benchmark, tmp_path, item, seed):
+    if seed is None:
+        del item["task"]["seed"]
+    else:
+        item["task"]["seed"] = seed
+    path = write_items(tmp_path / "dev.jsonl", [item])
+    with pytest.raises(ValueError, match="seed"):
         benchmark.load(path)
 
 

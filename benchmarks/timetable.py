@@ -12,7 +12,7 @@ from pathlib import Path
 from timetable.verifier import VERIFIER_VERSION, validate_task, verify
 
 DEFAULT_DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "timetable" / "dev.jsonl"
-FORBIDDEN_FIELDS = frozenset({"messages", "reference", "completion", "output", "tools"})
+FORBIDDEN_FIELDS = frozenset({"messages", "reference", "completion", "output", "tools", "system"})
 
 
 def _unique_keys(pairs):
@@ -41,6 +41,8 @@ def _validate_item(item: dict) -> None:
     if not isinstance(task, dict):
         raise ValueError("task must be an object")
     validate_task(task)
+    if type(task.get("seed")) is not int:
+        raise ValueError("task.seed must be an integer for reproducibility")
     if item["id"] != task.get("task_id") or item["group"] != task.get("task_id"):
         raise ValueError("id and group must equal task.task_id")
 
