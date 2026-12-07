@@ -1,6 +1,6 @@
 # Kế hoạch triển khai Lab 21 cho nhóm 3 người
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Đây là kế hoạch, chưa triển khai hay chạy thí nghiệm.
+Phần verifier và benchmark của Người 2 đã hoàn thành. Các mục chưa đánh dấu tiếp tục chờ dữ liệu, tích hợp và thí nghiệm của Người 1/3 theo phân công bên dưới.
 
 **Goal:** Dùng bài toán xếp lịch Day 19 để đo Qwen3-0.6B sau LoRA SFT so với base có prompt tốt nhất, rồi kiểm tra regression và GGUF.
 
@@ -17,7 +17,7 @@
 - Đợt chính giữ 4 lớp, 2 phòng, 3 giờ. Bài 5–6 lớp chỉ là kiểm tra mở rộng riêng sau khi hoàn thành phần bắt buộc.
 - Dùng Qwen/Qwen3-0.6B, giữ model cố định cho base, adapter và export. Gemma là nguồn pilot, không phải model baseline của thí nghiệm này.
 - Nhóm có thể chọn sinh thêm bằng Gemma rồi lọc, nhưng pilot chỉ đạt 7/30 lượt và còn 3 cặp đề–lời giải khác nhau. Đề xuất nguồn chính là lịch tham chiếu thuật toán từ `make_task_with_reference`, tất cả phải qua verifier; bổ sung pilot PASS sau khử trùng. Không gọi lịch thuật toán là output model.
-- Những số lượng và seed dưới đây là cấu hình dự kiến, không phải kết quả đã chạy. Không triển khai code trong bước lập kế hoạch.
+- Những số lượng và seed dưới đây là cấu hình dự kiến, không phải kết quả đã chạy. Trạng thái triển khai được cập nhật theo từng checklist.
 
 ## Global Constraints
 
@@ -153,7 +153,7 @@ Trạng thái phần Người 2: đã triển khai verifier 1.1.0 và benchmark,
 
 ## Bộ lệnh dự kiến sau khi triển khai Task 1–4
 
-Các lệnh dưới đây chạy trên Colab/Linux từ repo Day 21. `tools/prepare_timetable.py` và `benchmarks/timetable.py` là file sẽ viết, hiện chưa có. Một dòng là một lệnh; không chạy bước sau nếu bước trước chưa nghiệm thu.
+Các lệnh dưới đây chạy trên Colab/Linux từ repo Day 21. `benchmarks/timetable.py` đã được Người 2 triển khai; `tools/prepare_timetable.py` và dataset mở rộng còn chờ Người 1 bàn giao. Một dòng là một lệnh; không chạy bước sau nếu bước trước chưa nghiệm thu.
 
 ```bash
 python tools/prepare_timetable.py --out data/timetable
@@ -194,6 +194,6 @@ Các mốc là ngân sách làm việc, không bảo đảm thời gian inferenc
 ## Checklist bàn giao cuối
 
 - [ ] Người 1 xác nhận train/dev manifest, provenance, khử trùng và kiểm held-out.
-- [ ] Người 2 xác nhận verifier/scorer, ca đối kháng và giới hạn DATA_CARD.
+- [x] Người 2 xác nhận verifier/scorer, ca đối kháng và giới hạn DATA_CARD.
 - [ ] Người 3 xác nhận mask audit, config train, compare/regression và export có bằng chứng thật.
 - [ ] Cả nhóm kiểm REPORT khớp results, hiểu pass^3 và token/solved, điền TEAM, link weights và nộp LMS.
