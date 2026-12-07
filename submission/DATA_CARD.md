@@ -1,20 +1,21 @@
 # Data card bài toán xếp lịch học
 
-Đường tự do Lab 21: sinh lịch học dưới dạng một mảng JSON, chấm bằng các ràng buộc của môi trường Day 19. Phần verifier và benchmark đã triển khai; dataset mở rộng, thống kê token, overlap và kết quả model còn chờ Người 1 và Người 3 chạy. Các số lượng mục tiêu trong kế hoạch không phải số liệu thực nghiệm.
+Đường tự do Lab 21: sinh lịch học dưới dạng một mảng JSON, chấm bằng các ràng buộc của môi trường Day 19. Đã nghiệm thu dataset Người 1 và kết quả CP1–CP4 Người 3 bàn giao trên `main`: 303 mẫu train, 60 đề dev và 10 đề calibration. Số liệu dưới đây lấy từ `data/timetable/{stats,manifest}.json`, `results/free_check.json`, `results/compare.json` và các trials đã lưu; không sinh lại dữ liệu hoặc chạy lại model trong đợt nghiệm thu.
 
 ## Dữ liệu train
 
-- **Nguồn dự kiến:** bộ sinh `make_task_with_reference` của nhóm Day 19, sinh lịch tham chiếu thuật toán rồi kiểm bằng verifier; bổ sung các output Gemma 3 4B pilot đã PASS sau khi chấm lại và khử trùng. Mẫu thuật toán phải ghi `source=algorithm_reference`; mẫu model giữ model/settings/run_id. Không gộp hai nguồn thành dữ liệu do model sinh.
+- **Nguồn:** 300 lịch tham chiếu từ `make_task_with_reference`, ghi `source=algorithm_reference`, và 3 output pilot Gemma 3 4B, ghi `source=pilot_model` cùng model/settings/run_id. Lịch thuật toán không được tính là output do model sinh.
 - **Quyền dùng:** tái sử dụng bài xếp lịch synthetic của chính nhóm trong Lab 19/21 theo quyết định của nhóm. Repo nguồn chưa có file LICENSE trong checkout đã kiểm tra; không tuyên bố có giấy phép công khai hoặc quyền tái phân phối của bên thứ ba. Trước khi công bố dataset ra ngoài nhóm, cần xác nhận quyền dùng các thành phần và khai giấy phép cụ thể.
-- **Số example, số row, token p50/p95, share mang loss:** chưa đo trên dataset mở rộng. Người 1 ghi số dòng trước/sau lọc và khử trùng; Người 3 bổ sung số dòng thực train, dòng bị skip và thống kê tokenizer từ audit/train. Không dùng 7 dòng pilot như 7 ví dụ độc lập: kiểm tra pilot hiện có chỉ còn 3 cặp đề–lịch khác nhau sau chuẩn hóa thứ tự lớp.
-- **Làm sạch theo kế hoạch:** chấm mọi output bằng verifier `1.1.0`, chỉ giữ PASS làm target SFT; giữ FAIL riêng để phân tích. Loại trùng cặp đề–lịch, gom biến thể theo task, tách train/dev trước khi sinh target và kiểm fingerprint nội dung đề ngoài `task_id`/seed.
+- **Số example và token:** audit 303 example → 303 row, p50/p95/max = 398/398/449 token, supervised share = 0.2522 (25,22%), skipped = 0 ở `max_length=2048`, theo `results/free_check.json`. Đây là thống kê audit; thông số train do Người 3 ghi trong REPORT. Repo không kèm `train_meta.json` để đối chiếu độc lập thời gian và số tham số train.
+- **Làm sạch:** chấm lại 30 lượt pilot bằng verifier `1.1.0`: 7 PASS, 23 FAIL; loại 4 cặp đề–lịch trùng trong các lượt PASS, giữ 3 mẫu. Cả 303 target SFT đã được nghiệm thu lại là PASS. Fingerprint nội dung đề bỏ seed/task_id và chuẩn hóa thứ tự lớp/phòng/giờ; không có fingerprint hay group chung giữa train, dev và calibration. Hash SHA-256 các JSONL khớp `stats.json`, thứ tự train/dev khớp manifest.
+- **Rà soát mẫu:** đã đọc và kiểm 10 mẫu PASS, gồm 7 mẫu thuật toán trải từ seed 1000 đến 1299 và cả 3 mẫu pilot seed 2, 4, 5. Kiểm đủ lớp/ID, sức chứa, phòng–giờ và giảng viên–giờ; có mẫu vừa đủ sức chứa. Danh sách và cách chọn ở [biên bản nghiệm thu Người 2](../docs/person2-timetable-handoff.md#nghiệm-thu-dữ-liệu-và-kết-quả-tích-hợp).
 
 ## Benchmark
 
 - **Đo gì:** model trả đúng định dạng và tạo lịch thỏa đủ lớp, ID hợp lệ, sức chứa phòng, không trùng phòng/giờ và không trùng giảng viên/giờ. Mọi lịch hợp lệ đều được chấp nhận, không cần khớp một lịch tham chiếu hoặc thứ tự lớp cố định.
-- **Nguồn và số item:** `data/timetable/dev.jsonl` do Người 1 bàn giao; chưa có trong nhánh triển khai Người 2. Mục tiêu kế hoạch là 60 đề; số thực tế và dev slice được đo phải lấy từ manifest và kết quả chạy. Fixture trong `tests/fixtures/` chỉ là dữ liệu kiểm thử, không phải benchmark model.
+- **Nguồn và số item:** `data/timetable/dev.jsonl` gồm 60 đề, đánh giá đủ 60 đề ở HF; GGUF chạy lại 20 đề đầu theo thứ tự benchmark. Cả hai dạng GGUF dùng đúng slice đã có điểm HF và cùng k=3. Fixture trong `tests/fixtures/` chỉ là dữ liệu kiểm thử, không phải benchmark model.
 - **Scorer và ngưỡng:** `benchmarks/timetable.py:score(item, reply)` trả `verify(item['task'], reply.text).passed`. Lab 21 chuyển bool thành 0/1, PASS khi score ≥ 1 theo ngưỡng mặc định. `k=3` trong phép đo chính; pass^3 đòi cả ba lượt đều đạt. Cùng scorer dùng trước và sau export GGUF.
-- **Held-out:** contract bắt buộc `id = group = task.task_id`, mỗi ID duy nhất, seed là số nguyên, không có assistant target/reference hoặc field `system` trong item đầu vào. `system` bị chặn vì Lab 21 có thể đưa nội dung đó vào prompt. Loader kiểm hình dạng và ID trong một file, không chứng minh train/dev độc lập. Người 1 và Người 3 phải đo overlap exact/near/group và fingerprint liên split; hiện chưa có số đo. Prompt luật dùng chung có thể gây cảnh báo near; giữ cảnh báo và giải thích bằng kiểm nội dung đề, không xóa thống kê mặc định.
+- **Held-out và gần trùng:** loader xác nhận `id = group = task.task_id`, ID duy nhất, seed nguyên và không có field đưa target vào prompt. Audit prompt đầy đủ cho exact/near/group = **0/60/0**. Khi bỏ luật chung, sắp lớp/phòng theo ID, sắp slots và sort key JSON, rồi đo cùng ngưỡng ≥60% cụm 8 từ, còn **0/11/0**. Cả 11 cặp được Người 1 ghi trong [HANDOFF](../data/timetable/HANDOFF.md#đối-chiếu-trước-train) đã kiểm chéo: khác sĩ số hoặc giảng viên ở 1–2 lớp, không phải đề trùng hoàn toàn, nhưng vẫn là các biến thể rất gần nhau. Không giải thích toàn bộ near=60 chỉ bằng template. Giữ nguyên dataset và số đo đã chạy, khai rõ nguy cơ đánh giá lạc quan trên phân bố hẹp; chưa có benchmark tách biệt mạnh hơn để kết luận khả năng tổng quát.
 - **Phạm vi:** phiên bản đề gốc dùng 4 lớp, 2 phòng, 3 giờ cố định. Generator có thiên lệch lớp cần phòng lớn và giảng viên dùng chung; kết quả trên phân bố này không chứng minh khả năng xếp lịch thực tế hoặc tổng quát sang nhiều phòng, tuần học, thời lượng và sở thích.
 
 ## Scorer có thể sai hoặc bỏ sót gì
@@ -22,12 +23,16 @@
 - Output có markdown fence, lời dẫn/kết, key trùng, thêm key hoặc ID có khoảng trắng khác đề bị FAIL dù người đọc có thể hiểu lịch. Đây là contract JSON nghiêm của Day 19, không phải thước đo khả năng diễn giải ngôn ngữ.
 - Scorer không tự sửa JSON, không khớp với đáp án duy nhất, không chấm tính tối ưu, mức hài lòng hay ràng buộc ngoài bốn luật. `reply.text` là text backend Lab 21 đưa vào scorer, không phải toàn bộ token thô trước bước xử lý của backend.
 - Đề bị hỏng cấu trúc gây `ValueError` trước khi chấm output; file thiếu/lỗi hoặc ID trùng dừng tải benchmark. Đây là lỗi hạ tầng, không được tính là model FAIL. Kiểm cấu trúc không chứng minh đề có lời giải; Người 1 phải kiểm tính khả thi khi sinh đề.
-- Loader kiểm prompt không rỗng nhưng không chứng minh nội dung prompt mô tả đúng `task`. Người 1 phải dùng `render_prompt(task)` và kiểm tương ứng khi xuất dữ liệu. Một prompt sai đề có thể làm phép đo sai dù scorer hoạt động đúng.
+- Loader kiểm prompt không rỗng nhưng không tự chứng minh prompt mô tả đúng `task`. Đợt nghiệm thu đã đối chiếu riêng toàn bộ prompt train/dev với luật và dữ liệu đề; nội dung khớp sau khi bỏ khác biệt thứ tự key JSON. Việc chỉ so text với một lần render lại có thể báo khác do key của task đã được sort khi lưu JSONL.
 - Khi một lịch vi phạm nhiều luật, verifier báo lỗi đầu tiên theo thứ tự kiểm; đếm reason_code không đại diện cho toàn bộ lỗi trong lịch. Reason_code được cung cấp bởi verifier; evaluator chuẩn lưu điểm/PASS, không tự lưu phân bố reason_code. Preview `answer` trong trials bị cắt ở 400 ký tự; muốn chấm lại chính xác cần lưu đầy đủ Reply.text khi chạy, không dùng preview bị cắt.
 
 ## Regression
 
-Giữ LogiX SQL mặc định của Lab 21 để đo nhiệm vụ không train, cùng prompt few-shot cho base và adapter. Chưa có adapter hoặc kết quả regression trong phần Người 2. Không lấy pass rate Gemma Day 19 có constrained decoding làm baseline Qwen3-0.6B.
+Đã đo LogiX SQL trên cùng 60 đề, cùng k=3 và prompt few-shot: pass^3 của base = 0.1333, adapter = 0.0000, delta = −0.1333, theo `results/compare.json`. Các lượt chạy và tổng hợp khớp trials đã lưu. Đây là suy giảm rõ trong phép đo này; không dùng pass rate Gemma Day 19 có constrained decoding làm baseline Qwen3-0.6B.
+
+## Nguồn bằng chứng mask audit
+
+`results/free_check.json` và `submission/mask_audit.md` là audit chính cho dữ liệu xếp lịch: mask=last, 303 row, supervised share=25,22%. `results/mask_audit.json` là ví dụ đối chiếu LogiX A-0002, mode=everything, 1194/1194 token mang loss; không phải cấu hình train xếp lịch và không dùng làm bằng chứng rằng train xếp lịch tính loss trên toàn prompt. Giữ nguyên cả hai file JSON đã được Người 3 xuất.
 
 ## Nguồn code và thay đổi verifier
 

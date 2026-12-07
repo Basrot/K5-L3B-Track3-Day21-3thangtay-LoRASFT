@@ -1,6 +1,6 @@
 # Kế hoạch triển khai Lab 21 cho nhóm 3 người
 
-Phần verifier và benchmark của Người 2 đã hoàn thành. Các mục chưa đánh dấu tiếp tục chờ dữ liệu, tích hợp và thí nghiệm của Người 1/3 theo phân công bên dưới.
+Phần verifier, benchmark và nghiệm thu tích hợp của Người 2 đã hoàn thành. Dữ liệu và kết quả CP1–CP4 của Người 1/3 đã có trên main; các mục chưa đánh dấu là bước còn cần bằng chứng hoặc xác nhận của thành viên phụ trách, không mặc định rằng mọi mục đó chưa được chạy.
 
 **Goal:** Dùng bài toán xếp lịch Day 19 để đo Qwen3-0.6B sau LoRA SFT so với base có prompt tốt nhất, rồi kiểm tra regression và GGUF.
 
@@ -105,14 +105,14 @@ score(item: dict, reply) -> bool  # verify(item['task'], reply.text).passed
 
 **Owner:** Người 2. **Create:** `timetable/verifier.py`, `benchmarks/timetable.py`, `tests/test_timetable_bench.py`. **Modify:** `submission/DATA_CARD.md`. **Consumes:** hợp đồng dataset và Task; **Produces:** `load()` và `score()` dùng cho cả HF/GGUF.
 
-Trạng thái phần Người 2: đã triển khai verifier 1.1.0 và benchmark, có kiểm thử và review độc lập; hướng dẫn ở [bàn giao Người 2](../../person2-timetable-handoff.md). Dataset thật và bước rà soát chung còn chờ Người 1.
+Trạng thái phần Người 2: đã triển khai verifier 1.1.0 và benchmark, có kiểm thử và review độc lập; đã nghiệm thu dataset, 10 mẫu PASS, các cặp gần trùng và kết quả Người 3 bàn giao. Bằng chứng ở [biên bản Người 2](../../person2-timetable-handoff.md#nghiệm-thu-dữ-liệu-và-kết-quả-tích-hợp).
 
 - [x] Viết test trước cho hai lịch khác nhau cùng hợp lệ đều PASS, lịch đổi thứ tự lớp vẫn PASS. Đưa các ca red-team Day 19 sang kiểm thử package mới.
 - [x] Thêm ca thiếu/lặp lớp, phòng thiếu chỗ, trùng phòng, trùng giảng viên, ID lạ, output rỗng, JSON lỗi/key trùng/thừa văn bản/fence và output bị cắt. Tất cả phải FAIL đúng contract; thêm ca Reply.text được truyền vào verifier và lỗi hạ tầng không bị nuốt.
 - [x] Đưa verifier vào package độc lập, ghi nguồn và thay đổi; giữ bốn luật trên đề hợp lệ, bổ sung kiểm dữ liệu đề hỏng trước khi chấm. Cài benchmark theo giao diện load/score phía trên. Load trả ID duy nhất, cùng thứ tự ở mọi lần chạy.
-- [x] Chạy test riêng phần Người 2 và toàn bộ suite; kết quả cuối 102 passed, 2 skipped do thiếu transformers cho tokenizer thật.
-- [ ] Đọc 10 output bằng mắt cùng Người 1 sau khi có dataset mở rộng.
-- [x] Điền nguồn/quyền dùng, scorer, ngưỡng PASS, dữ liệu thuật toán/model, giới hạn verifier và thiên lệch generator trong DATA_CARD; ghi rõ số liệu còn chờ đo, không tự gán license.
+- [x] Chạy test riêng phần Người 2 và toàn bộ suite; sau tích hợp đạt 112 passed, 2 skipped do thiếu transformers cho tokenizer thật.
+- [x] Rà soát 10 mẫu PASS từ dữ liệu Người 1 bàn giao: 7 mẫu thuật toán và 3 mẫu pilot; đối chiếu từng lớp/phòng/giờ và đủ bốn luật, ghi biên bản. Không ghi nhận cuộc kiểm tra trực tiếp chung nếu chưa diễn ra.
+- [x] Hoàn thiện DATA_CARD bằng stats/audit/trials đã có, ghi rõ nguồn/quyền dùng, scorer, số liệu và giới hạn; không tự gán license hoặc kết quả mới.
 
 **Nghiệm thu:** cả test đối kháng và lịch hợp lệ thay thế đều chấm đúng; benchmark không yêu cầu khớp một lời giải duy nhất.
 
@@ -120,8 +120,8 @@ Trạng thái phần Người 2: đã triển khai verifier 1.1.0 và benchmark,
 
 **Owner:** Người 1 + Người 2 kiểm chéo, Người 3 chạy audit. **Files:** `results/free_check.json`, manifest/stats, DATA_CARD, mask audit.
 
-- [ ] Chạy audit ở bộ lệnh bên dưới sau khi có train và benchmark thật; không dùng `--split` tự động vì đã chia theo manifest và benchmark cần giữ trường task cho verifier.
-- [ ] Giữ nguyên thống kê exact/near/group của Lab 21. Nếu near lớn do luật/prompt cố định, lưu thêm kiểm tra fingerprint và so phần dữ liệu đề đã chuẩn hóa; đọc các cặp bị gắn cờ và giải thích trong DATA_CARD/REPORT. Trùng nội dung thật phải loại hoặc gom nhóm rồi tạo lại split, không chỉ khai là template.
+- [x] Đối chiếu audit do Người 3 chạy trên train/benchmark thật trong free_check.json; dữ liệu dùng split theo manifest, benchmark giữ task cho verifier. Phân biệt audit xếp lịch với ví dụ LogiX mode=everything.
+- [x] Kiểm lại exact/near/group=0/60/0, không giao fingerprint; tái hiện near nội dung chuẩn hóa=11/60 và kiểm các khác biệt sĩ số/giảng viên. Đã ghi giới hạn trong DATA_CARD/REPORT, giữ nguyên dataset và số đo đã chạy.
 - [ ] Chạy `python -m pytest -q tests/test_timetable_data.py tests/test_timetable_bench.py`; khóa dataset, prompt, scorer, seeds, dev order và danh sách few-shot trước run chính.
 
 **Nghiệm thu:** exact và cùng nhóm bằng 0; fingerprint đề không giao nhau; near đã được rà soát và ghi rõ nguyên nhân. Không đổi train/scorer để sửa điểm sau khi xem kết quả chính.
@@ -134,7 +134,7 @@ Trạng thái phần Người 2: đã triển khai verifier 1.1.0 và benchmark,
 - [ ] Train một cấu hình đã chốt; lưu config, GPU, thời gian, seed, dataset hash, trainable params và số dòng thực dùng. Không chọn adapter theo loss.
 - [ ] Đo thời gian ở calibration trước run chính. Mục tiêu chấm 60 đề, mỗi nhánh 3 lượt. Nếu không vừa ngân sách, chốt trước run chính 20 đề đầu đã cố định bằng `--limit 20`, áp dụng cả base và adapter và ghi rõ phạm vi. Không chọn đề dễ dựa trên kết quả.
 - [ ] Base chạy zero và few (4 ví dụ train); adapter zero. Dùng `--data` tường minh để chắc chắn có few-shot, vì train đặt ngoài đường dẫn mặc định. Regression dùng LogiX SQL cùng prompt few-shot cho cả base và adapter.
-- [ ] Kiểm tra task_ids/k/cấu hình thực lưu trong từng run, tính lại pass^3 từ trials. Bảng REPORT lấy base prompt tốt nhất và adapter, token/solved, regression; khi không có PASS thì giữ cách biểu diễn của công cụ, không thay bằng 0 token/solved.
+- [x] Kiểm tra task_ids/k/cấu hình thực lưu trong từng run, tính lại pass^3, pass^1 và token/solved từ trials. REPORT giữ base prompt tốt nhất và adapter, regression; run không có PASS giữ token/solved=null.
 - [ ] Đọc lỗi mẫu từ mỗi nhánh; phân biệt JSON, sức chứa và xung đột. Nhận xét do thành viên hiểu và viết; không suy từ loss rằng adapter tốt hơn. Lưu snapshot results nếu có chạy lại để tránh mất số liệu chính.
 
 **Nghiệm thu:** đủ base zero/few, adapted zero, hai run SQL, cùng ID và k trong từng phép so sánh; nhãn live chính xác; REPORT khớp JSON.
@@ -145,7 +145,7 @@ Trạng thái phần Người 2: đã triển khai verifier 1.1.0 và benchmark,
 
 - [ ] Dùng Colab/Linux cho export theo repo; chuẩn bị llama.cpp trước giờ lab và thử khởi động server. Chốt slice tối đa 20 đề đầu thuộc đúng benchmark đã chấm HF.
 - [ ] Merge, xuất GGUF f16 và Q4_K_M trước; Q8_0 thêm nếu còn thời gian. Hai định dạng đã đủ tạo phép so sánh round-trip. Dùng cùng k=3, max-new=512 và temperature=0.7 mặc định của custom evaluator.
-- [ ] Đối chiếu task IDs và số pass từng task HF trên đúng slice với kết quả GGUF; kiểm template nằm trong GGUF. Không so một điểm HF 60 đề trực tiếp với GGUF 20 đề.
+- [x] Đối chiếu task IDs, k và số pass từng task HF trên đúng 20 đề đầu với GGUF; kết quả export ghi template_in_gguf=true. Không so điểm HF 60 đề trực tiếp với GGUF 20 đề.
 - [ ] Chạy toàn bộ tests sau thay đổi và `python verify.py`. Đây là kiểm deliverable, không thay thế rà soát scorer, leakage hay tính lại số liệu.
 - [ ] Điền REPORT, DATA_CARD và TEAM; upload adapter/GGUF, kiểm link truy cập được, ghi nguồn/AI và giới hạn. Mỗi cá nhân tự nộp repo lên LMS theo SUBMISSION.md.
 
@@ -153,7 +153,7 @@ Trạng thái phần Người 2: đã triển khai verifier 1.1.0 và benchmark,
 
 ## Bộ lệnh dự kiến sau khi triển khai Task 1–4
 
-Các lệnh dưới đây chạy trên Colab/Linux từ repo Day 21. `benchmarks/timetable.py` đã được Người 2 triển khai; `tools/prepare_timetable.py` và dataset mở rộng còn chờ Người 1 bàn giao. Một dòng là một lệnh; không chạy bước sau nếu bước trước chưa nghiệm thu.
+Các lệnh dưới đây chạy trên Colab/Linux từ repo Day 21 để tái lập. Benchmark, công cụ chuẩn bị dữ liệu, dataset và kết quả CP1–CP4 đã có; đợt nghiệm thu Người 2 chỉ đọc lại dữ liệu/kết quả, không chạy lại model. Một dòng là một lệnh; không chạy bước sau nếu bước trước chưa nghiệm thu.
 
 ```bash
 python tools/prepare_timetable.py --out data/timetable

@@ -10,9 +10,9 @@ Nhánh triển khai: `feat/timetable-verifier-benchmark`. Phạm vi là verifier
 | `benchmarks/timetable.py` | `load(path=None) -> list[dict]`, `score(item, reply) -> bool`, CLI kiểm dev |
 | `tests/test_timetable_bench.py` | Kiểm luật, JSON, dữ liệu lỗi, loader, CLI và nối evaluator Lab 21 |
 | `tests/fixtures/timetable_verifier_cases.jsonl` | 9 ca kiểm thử Day 19 giữ nguyên, không dùng làm dev model |
-| `submission/DATA_CARD.md` | Nguồn, phạm vi, cách chấm, giới hạn và các thống kê còn chờ |
+| `submission/DATA_CARD.md` | Nguồn, phạm vi, cách chấm, thống kê audit và giới hạn gần trùng đã nghiệm thu |
 
-Hai file `__init__.py` tối thiểu được thêm để import package ổn định, kể cả khi máy có package khác tên `benchmarks`. Chưa thêm generator/contracts của Người 1 và không sửa logic train/evaluate/export của Người 3.
+Hai file `__init__.py` tối thiểu được thêm để import package ổn định, kể cả khi máy có package khác tên `benchmarks`. Generator/contracts của Người 1 và kết quả CP1–CP4 của Người 3 hiện đã tích hợp; đợt nghiệm thu Người 2 không sửa code, dataset hoặc các JSON kết quả chạy.
 
 ## Giao diện cho Người 1
 
@@ -30,11 +30,11 @@ Mỗi dòng `data/timetable/dev.jsonl` là một object:
 - `prompt` là chuỗi không rỗng mô tả đúng task; không có các field `messages`, `reference`, `completion`, `output`, `tools`, `system` ở item dev. `system` có thể bị Lab 21 đưa vào prompt nên cũng bị chặn. Metadata như source/seed vẫn được giữ.
 - Loader báo lỗi kèm đường dẫn và số dòng cho bản ghi hỏng. File thiếu hoặc rỗng không có fallback sang fixture. Loader không sinh dữ liệu, không chứng minh solvability hoặc held-out.
 - Mọi lịch tham chiếu train cần kiểm bằng `from timetable.verifier import verify`, đọc `.passed`, `.reason_code`, `.verifier_version`. Mẫu cũ cần chấm lại với phiên bản 1.1.0 và lưu đúng phiên bản; không sửa verdict lịch sử trong pilot gốc.
-- Tách train/dev và kiểm trùng nội dung thuộc Người 1; dùng seed khác nhau chưa đủ. Cả nhóm rà soát 10 mẫu PASS khi dataset thật được bàn giao.
+- Tách train/dev và kiểm trùng nội dung thuộc Người 1; dùng seed khác nhau chưa đủ. Người 2 đã đối chiếu dữ liệu/tài liệu bàn giao và rà soát 10 mẫu PASS như biên bản bên dưới.
 
 ## Giao diện cho Người 3
 
-Lệnh từ thư mục gốc repo, sau khi Người 1 bàn giao file thật:
+Lệnh từ thư mục gốc repo với dữ liệu đã bàn giao; chỉ dùng khi chủ động tái lập thí nghiệm, không cần chạy lại để cập nhật báo cáo:
 
 ```bash
 python -m benchmarks.timetable
@@ -72,10 +72,34 @@ Kiểm thử dùng lịch và backend scripted, không gọi model thật, khôn
 - Kiểm thêm 600 lịch tham chiếu từ generator Day 19, seed 0–99 và số lớp 1–6: tất cả PASS qua verifier mới. Đây là kiểm tra thuật toán, không phải pass rate model.
 - Hash SHA-256 của file 9 fixture đã sao chép khớp file nguồn Day 19.
 
-## Trạng thái bàn giao và phần còn chờ
+## Nghiệm thu dữ liệu và kết quả tích hợp
 
-- Verifier/scorer có thể dùng ngay khi có dữ liệu đúng contract. Cần Người 1 bàn giao dataset và manifest; chưa có số overlap/fingerprint hay số row train đã đo.
-- Cần Người 3 chạy tokenizer audit, train, base/adapted, regression, export và `verify.py` sau khi hoàn thiện deliverables. Chưa có kết quả model hoặc adapter trong phần này.
-- Môi trường kiểm thử cục bộ dùng Python 3.11. Hai test gốc yêu cầu transformers/tokenizer bị skip vì chưa cài transformers; không coi chúng là test đã pass. Cần chạy lại trên môi trường Colab đầy đủ.
-- Các thành viên điền tên/MSSV và đóng góp thật vào TEAM.md; không tạo danh tính hoặc tự gán phần trăm đóng góp. Có thể dùng mô tả: triển khai verifier 1.1.0, benchmark Python, ca red-team, test tích hợp và DATA_CARD.
-- Công cụ AI hỗ trợ triển khai cần được khai trong REPORT theo RULES.md; thành viên phải tự hiểu và giải thích cách chấm.
+Đối chiếu bản nhóm bàn giao tại commit `e78441a`. Chọn 7 mẫu thuật toán ở các vị trí 1, 50, 100, 150, 200, 250, 300 của train và cả 3 mẫu pilot, không chọn theo kết quả model dev. Đã đọc các trường lớp, giảng viên, sĩ số, phòng và giờ; kiểm lại độc lập đủ lớp/ID, sức chứa, cặp phòng–giờ và giảng viên–giờ, đồng thời chạy verifier 1.1.0.
+
+| Task ID | Nguồn | Số chỗ dư ít nhất trong một phòng được gán | Kết quả bốn luật |
+|---|---|---:|---|
+| timetable-v1:1000:4 | algorithm_reference | 7 | PASS |
+| timetable-v1:1049:4 | algorithm_reference | 4 | PASS |
+| timetable-v1:1099:4 | algorithm_reference | 3 | PASS |
+| timetable-v1:1149:4 | algorithm_reference | 3 | PASS |
+| timetable-v1:1199:4 | algorithm_reference | 4 | PASS |
+| timetable-v1:1249:4 | algorithm_reference | 3 | PASS |
+| timetable-v1:1299:4 | algorithm_reference | 0 | PASS |
+| timetable-v1:2:4 | pilot_model | 0 | PASS |
+| timetable-v1:4:4 | pilot_model | 0 | PASS |
+| timetable-v1:5:4 | pilot_model | 1 | PASS |
+
+Mỗi mẫu có đúng 4 lớp; mọi phòng đủ chỗ, không trùng phòng hoặc giảng viên trong một khung giờ. Các mẫu có chỗ dư bằng 0 kiểm cả biên sức chứa vừa đủ. Đây là nghiệm thu trên dữ liệu/tài liệu Người 1 đã push với AI hỗ trợ Nam, không ghi nhận một buổi kiểm tra trực tiếp chung của các thành viên.
+
+Đã kiểm lại toàn bộ 303 target train là PASS, nội dung prompt train/dev khớp luật và task sau khi bỏ khác biệt thứ tự key JSON. Hash train/dev/calibration khớp stats, thứ tự train/dev khớp manifest; các split không giao group hoặc fingerprint. Chuẩn hóa nội dung đề rồi đo lại gần trùng tái hiện 11/60 đề dev; cả 11 cặp trong `data/timetable/HANDOFF.md` khác sĩ số/giảng viên ở 1–2 lớp. Cần khai giới hạn này, không coi zero fingerprint overlap là bằng chứng độc lập hoàn toàn và không thay dataset sau khi có điểm.
+
+Đã tính lại pass^k, pass^1, per_task và token/solved từ toàn bộ trials, kiểm cùng task IDs/k giữa các nhánh và đúng 20 đề đầu cho HF/GGUF. Tất cả câu trả lời xếp lịch trong các run đã lưu đều dưới ngưỡng preview 400 ký tự, chấm lại bằng verifier không lệch nhãn PASS/FAIL. Kết quả chính giữ nguyên: base-few/adapted pass^3 = 0.1167/0.2167, SQL = 0.1333/0.0000; HF/f16/Q4_K_M trên slice = 0.20/0.30/0.25.
+
+Audit xếp lịch chính là `results/free_check.json` và `submission/mask_audit.md`, mask=last, 303 row, supervised share=0.2522. `results/mask_audit.json` là ví dụ LogiX A-0002 mode=everything (1194/1194 token mang loss), không phải cấu hình train xếp lịch. Các file JSON kết quả được giữ nguyên.
+
+## Trạng thái sau nghiệm thu
+
+- Phần kiểm dữ liệu/scorer và đồng bộ DATA_CARD/REPORT của Người 2 đã hoàn thành. Bộ test tích hợp toàn repo đạt 112 passed, 2 skipped trên Python 3.11; hai ca tokenizer thật vẫn skip do thiếu transformers, không coi là đã pass. `verify.py` kiểm hồ sơ nộp riêng với kiểm thử code.
+- Số row/token/overlap lấy từ audit/stats và chỉ số đánh giá tính lại từ trials. Thời gian và số tham số train trong REPORT là thông tin Người 3 bàn giao; repo chưa chứa train_meta.json để kiểm độc lập.
+- Tên/MSSV và đóng góp Nam đã có trong TEAM; tỷ lệ đóng góp chờ nhóm thống nhất. Mỗi người tự xác nhận trạng thái nộp LMS; quyền truy cập link weights cho người chấm chưa được xác minh trong đợt nghiệm thu này.
+- Công cụ AI đã được khai trong TEAM và REPORT. Các thành viên vẫn cần tự đọc và giải thích phần nhận xét, cách chấm và giới hạn phép đo theo RULES.md.

@@ -1,5 +1,7 @@
 # Mask audit · đường tự do · data/timetable/train.jsonl · row algorithm:timetable-v1:1000:4
 
+Bằng chứng JSON của audit xếp lịch này là `results/free_check.json` (mask=last). File `results/mask_audit.json` là ví dụ đối chiếu LogiX A-0002 với mode=everything, không phải cấu hình train xếp lịch; giữ nguyên file gốc để phân biệt hai phép audit.
+
 ## Phần được tính loss (100 / 398 token)
 
 ```text
@@ -36,4 +38,4 @@ Dữ liệu đề:
 
 ## Nhận xét của bạn
 
-Dữ liệu train gồm 303 dòng (`300` lịch tham chiếu thuật toán đạt kiểm định và `3` mẫu pilot Gemma đã khử trùng, không đưa mẫu FAIL vào train), độ dài p50/p95/max là `398 / 398 / 449` token nên không có dòng nào bị cắt hoặc bỏ qua ở ngưỡng `max_length = 2048`. Với `--mask last` trên bài toán một lượt, chỉ toàn bộ mảng JSON lịch của `assistant` và `<|im_end|>` được tính loss (`100 / 398` token ở dòng mẫu, trung bình `25.2%` toàn tập), còn phần `user` prompt (luật xếp lịch và dữ liệu đề) cùng tiền tố `<think></think>` hoàn toàn bị mask để model chỉ học sinh lời giải thay vì học thuộc lại đề. Nhiệm vụ này không có lượt `tool`, nên không có tool result nào lọt vào phần tính loss (`tool results supervised? = False`). Kiểm tra held-out trên 60 đề dev cho `exact = 0` và `same_group = 0`; chỉ số `near = 60` xuất hiện do mọi đề dùng chung đoạn mô tả 4 luật ở đầu prompt, còn kiểm tra fingerprint riêng của đề cho thấy tập train và dev không giao nhau.
+Dữ liệu train gồm 303 dòng (`300` lịch tham chiếu thuật toán và `3` mẫu pilot Gemma đã khử trùng), p50/p95/max là `398/398/449` token, audit báo skipped=0 ở `max_length=2048`. Với `--mask last`, chỉ JSON lịch assistant và `<|im_end|>` mang loss (`100/398` token ở dòng mẫu, `25.22%` toàn tập); prompt và tiền tố thinking bị mask. Nhiệm vụ không có lượt tool, nên không có tool result nào mang loss. Audit prompt đầy đủ có exact/near/group=`0/60/0`, còn kiểm tra fingerprint không thấy đề trùng giữa train/dev. Sau bỏ đoạn luật chung và chuẩn hóa JSON đề vẫn còn `11/60` đề gần trùng nội dung; đã đối chiếu các khác biệt sĩ số/giảng viên và ghi giới hạn trong DATA_CARD, không quy toàn bộ cảnh báo cho template.
